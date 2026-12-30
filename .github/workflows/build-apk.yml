@@ -13,17 +13,26 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
       - name: Set up Java 17
         uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Verify SDK & gradlew
-        run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          ls -la "$ANDROID_HOME"
-          chmod +x android/gradlew
+      - name: Sync Capacitor Android
+        run: npx cap sync android
+
+      - name: Grant gradlew permission
+        run: chmod +x android/gradlew
 
       - name: Build Debug APK
         working-directory: ./android
