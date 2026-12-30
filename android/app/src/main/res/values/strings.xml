@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kidung Sanghyang Dedari Talepud</string>
+    <string name="title_activity_main">Kidung Sanghyang Dedari Talepud</string>
+    <string name="package_name">id.arbhz.kidungtalepud</string>
+    <string name="custom_url_scheme">id.arbhz.kidungtalepud</string>
+</resources>

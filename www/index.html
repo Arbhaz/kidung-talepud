@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kidung Sanghyang Dedari Talepud • Arbhz (2026)</title>
+  <meta name="theme-color" content="#8B1E1E" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.png" type="image/png" />
+
+  <!-- Tailwind CSS (opsional saat online; ada fallback CSS di bawah saat offline) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FFFEF5',
+              100: '#FDF6D8',
+              200: '#F8F0C6',
+              300: '#EFE1A2',
+              400: '#E2CE78',
+            },
+            gold: {
+              DEFAULT: '#B8860B',
+              light: '#D4AF37',
+              dark: '#8B6508',
+            },
+            maroon: {
+              DEFAULT: '#8B1E1E',
+              light: '#A52A2A',
+              dark: '#5E1111',
+            },
+            navy: {
+              DEFAULT: '#2C3E50',
+              light: '#3D566E',
+              dark: '#1A252F',
+            }
+          },
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            reading: ['Lora', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --cream-50: #FFFEF5;
+      --cream-100: #FDF6D8;
+      --cream-200: #F8F0C6;
+      --cream-300: #EFE1A2;
+      --gold: #B8860B;
+      --gold-light: #D4AF37;
+      --gold-dark: #8B6508;
+      --maroon: #8B1E1E;
+      --maroon-light: #A52A2A;
+      --navy: #2C3E50;
+      --navy-light: #3D566E;
+      --navy-dark: #1A252F;
+    }
+
+    /* Fallback tata letak agar tetap rapi tanpa Tailwind CDN saat offline */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-1 { flex: 1 1 0%; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .text-center { text-align: center; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .relative { position: relative; }
+    .sticky { position: sticky; }
+    .top-0 { top: 0; }
+    .bottom-0 { bottom: 0; }
+    .z-30 { z-index: 30; }
+    .w-full { width: 100%; }
+    .max-w-3xl { max-width: 48rem; }
+    .max-w-md { max-width: 28rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .min-h-screen { min-height: 100vh; }
+    .grid { display: grid; }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-7 { padding: 1.75rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .border { border: 1px solid rgba(184, 134, 11, 0.35); }
+    .border-2 { border: 2px solid rgba(184, 134, 11, 0.45); }
+    .cursor-pointer { cursor: pointer; }
+
+    .font-display { font-family: 'Cinzel', Georgia, serif; }
+    .font-reading { font-family: 'Lora', Georgia, serif; }
+    .font-sans { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+
+    .bg-parchment {
+      background-color: #FDF6D8;
+      background-image:
+        radial-gradient(rgba(184, 134, 11, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(139, 30, 30, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: var(--navy);
+    }
+    .dark .bg-parchment {
+      background-color: #16181D;
+      background-image:
+        radial-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      color: var(--cream-100);
+    }
+
+    .view-enter { animation: fadeSlideIn 0.28s ease-out forwards; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .double-frame {
+      box-shadow: inset 0 0 0 1px rgba(184, 134, 11, 0.35), 0 10px 30px -10px rgba(44, 62, 80, 0.12);
+    }
+    .dark .double-frame {
+      box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.25), 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(184, 134, 11, 0.35); border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.25); }
+  </style>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('SW gagal didaftarkan:', err);
+        });
+      });
+    }
+  </script>
+</head>
+<body class="bg-parchment text-navy dark:text-cream-100 font-sans antialiased min-h-screen flex flex-col selection:bg-gold/25 selection:text-maroon dark:selection:text-gold-light transition-colors duration-300">
+
+  <!-- SVG Definitions untuk Ornamen Minimalis Bali -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <symbol id="ornament-fan" viewBox="0 0 120 40">
+        <path d="M60 36 C50 20, 35 12, 12 18 C25 22, 38 28, 60 36 Z" fill="currentColor" opacity="0.22"/>
+        <path d="M60 36 C70 20, 85 12, 108 18 C95 22, 82 28, 60 36 Z" fill="currentColor" opacity="0.22"/>
+        <path d="M60 36 C52 16, 44 8, 28 8 C38 14, 48 22, 60 36 Z" fill="currentColor" opacity="0.38"/>
+        <path d="M60 36 C68 16, 76 8, 92 8 C82 14, 72 22, 60 36 Z" fill="currentColor" opacity="0.38"/>
+        <path d="M60 36 C55 18, 56 6, 60 2 C64 6, 65 18, 60 36 Z" fill="currentColor" opacity="0.65"/>
+        <circle cx="60" cy="36" r="3" fill="currentColor"/>
+        <line x1="2" y1="36" x2="50" y2="36" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+        <line x1="70" y1="36" x2="118" y2="36" stroke="currentColor" stroke-width="1" opacity="0.45"/>
+      </symbol>
+
+      <symbol id="ornament-corner" viewBox="0 0 40 40">
+        <path d="M2 38 L2 8 Q2 2 8 2 L38 2" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.55"/>
+        <path d="M6 34 L6 10 Q6 6 10 6 L34 6" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.35"/>
+        <circle cx="10" cy="10" r="2.2" fill="currentColor" opacity="0.6"/>
+        <path d="M10 10 Q18 10 20 18 Q12 18 10 10 Z" fill="currentColor" opacity="0.22"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="app" class="w-full max-w-3xl mx-auto flex-1 flex flex-col">
+
+    <!-- 1. SAMPUL -->
+    <section id="view-cover" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-8 min-h-screen view-enter">
+      <div class="relative w-full max-w-md bg-cream-50/90 dark:bg-navy-dark/90 backdrop-blur-sm rounded-3xl p-7 sm:p-10 text-center border-2 border-gold/40 double-frame overflow-hidden">
+        <svg class="absolute top-3 left-3 w-9 h-9 text-gold dark:text-gold-light"><use href="#ornament-corner"/></svg>
+        <svg class="absolute top-3 right-3 w-9 h-9 text-gold dark:text-gold-light rotate-90"><use href="#ornament-corner"/></svg>
+        <svg class="absolute bottom-3 right-3 w-9 h-9 text-gold dark:text-gold-light rotate-180"><use href="#ornament-corner"/></svg>
+        <svg class="absolute bottom-3 left-3 w-9 h-9 text-gold dark:text-gold-light -rotate-90"><use href="#ornament-corner"/></svg>
+
+        <svg class="w-28 h-10 mx-auto text-maroon dark:text-gold-light mb-5"><use href="#ornament-fan"/></svg>
+        <p class="text-[11px] sm:text-xs font-semibold tracking-[0.25em] uppercase text-gold-dark dark:text-gold-light mb-3">
+          Pustaka Digital Tradisi Bali
+        </p>
+        <h1 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight tracking-wide text-maroon dark:text-cream-100 mb-3">
+          KIDUNG<br>SANGHYANG<br>DEDARI<br>TALEPUD
+        </h1>
+        <div class="flex items-center justify-center gap-3 my-5">
+          <span class="h-[1px] w-12 bg-gradient-to-r from-transparent to-gold"></span>
+          <span class="w-2 h-2 rotate-45 bg-maroon dark:bg-gold-light"></span>
+          <span class="h-[1px] w-12 bg-gradient-to-l from-transparent to-gold"></span>
+        </div>
+        <p class="font-reading text-base sm:text-lg font-medium text-navy dark:text-cream-200 tracking-wider mb-8">
+          Arbhz <span class="text-gold mx-1">•</span> 2026
+        </p>
+        <button id="btn-open-toc" type="button"
+          class="w-full py-3.5 px-6 rounded-2xl bg-maroon hover:bg-maroon-light active:scale-[0.98] text-cream-50 font-semibold tracking-wide text-base shadow-lg shadow-maroon/25 border border-gold/40 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer">
+          <span>Buka Daftar Isi</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </button>
+        <button id="btn-continue-reading" type="button"
+          class="hidden w-full mt-3 py-2.5 px-5 rounded-xl bg-cream-200/80 hover:bg-cream-300/70 dark:bg-navy-light/50 dark:hover:bg-navy-light text-navy dark:text-cream-100 text-sm font-medium border border-gold/30 transition-all duration-200 cursor-pointer">
+          Lanjutkan Membaca: <span id="continue-title" class="font-bold text-maroon dark:text-gold-light"></span>
+        </button>
+        <svg class="w-24 h-8 mx-auto text-gold dark:text-gold-light mt-7 rotate-180 opacity-80"><use href="#ornament-fan"/></svg>
+      </div>
+    </section>
+
+    <!-- 2. DAFTAR ISI -->
+    <section id="view-toc" class="hidden flex-1 flex-col min-h-screen view-enter">
+      <header class="sticky top-0 z-30 bg-cream-200/95 dark:bg-navy-dark/95 backdrop-blur-md border-b border-gold/30 px-4 py-3 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <button id="btn-back-cover" type="button"
+            class="px-3 py-1.5 rounded-xl text-sm font-semibold text-maroon dark:text-gold-light hover:bg-cream-300/60 dark:hover:bg-navy-light/60 transition flex items-center gap-1 cursor-pointer">
+            ← Sampul
+          </button>
+          <h2 class="font-display font-bold text-base sm:text-lg tracking-wider text-navy dark:text-cream-100 text-center">
+            DAFTAR ISI
+          </h2>
+          <button id="btn-dark-toggle-toc" type="button" aria-label="Toggle Mode Malam"
+            class="p-2 rounded-xl bg-cream-50/80 dark:bg-navy-light/70 border border-gold/30 text-navy dark:text-gold-light hover:scale-105 transition cursor-pointer">
+            <span class="dark-icon">🌙</span>
+          </button>
+        </div>
+
+        <div class="relative">
+          <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gold-dark dark:text-gold-light pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input id="search-input" type="search" placeholder="Cari judul kidung..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cream-50 dark:bg-[#1E222A] border border-gold/35 focus:border-maroon dark:focus:border-gold-light focus:outline-none focus:ring-2 focus:ring-gold/25 text-sm text-navy dark:text-cream-100 placeholder:text-navy/45 dark:placeholder:text-cream-200/45 transition"/>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-5 pb-10">
+        <div id="pangukup-card-wrapper" class="mb-4"></div>
+        <div id="toc-grid" class="grid grid-cols-3 gap-2.5 sm:gap-3"></div>
+        <div id="toc-empty" class="hidden text-center py-12 text-navy/60 dark:text-cream-200/60">
+          <p class="font-reading text-base">Kidung tidak ditemukan.</p>
+          <button id="btn-clear-search" type="button" class="mt-2 text-sm font-semibold text-maroon dark:text-gold-light underline cursor-pointer">
+            Tampilkan semua kidung
+          </button>
+        </div>
+        <footer class="mt-8 text-center">
+          <svg class="w-20 h-7 mx-auto text-gold/70 mb-2"><use href="#ornament-fan"/></svg>
+          <p class="text-xs text-navy/60 dark:text-cream-200/55">
+            Kidung Sanghyang Dedari Talepud • Arbhz (2026)
+          </p>
+        </footer>
+      </main>
+    </section>
+
+    <!-- 3. HALAMAN BACA -->
+    <section id="view-reader" class="hidden flex-1 flex-col min-h-screen view-enter">
+      <header class="sticky top-0 z-30 bg-cream-200/95 dark:bg-navy-dark/95 backdrop-blur-md border-b border-gold/30 px-3 sm:px-4 py-2.5 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <button id="btn-back-toc" type="button"
+            class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-xl bg-cream-50/70 dark:bg-navy-light/50 hover:bg-cream-300/70 dark:hover:bg-navy-light text-xs sm:text-sm font-semibold text-maroon dark:text-gold-light border border-gold/30 transition cursor-pointer">
+            ← Daftar Isi
+          </button>
+          <h2 id="reader-header-title" class="font-display font-bold text-xs sm:text-sm md:text-base tracking-wide text-navy dark:text-cream-100 truncate text-center px-1">
+            JUDUL KIDUNG
+          </h2>
+          <div class="shrink-0 flex items-center gap-1.5">
+            <button id="btn-font-dec" type="button" aria-label="Perkecil huruf"
+              class="w-8 h-8 rounded-lg bg-cream-50/80 dark:bg-navy-light/60 border border-gold/30 text-xs font-bold text-navy dark:text-cream-100 hover:bg-cream-300/60 transition cursor-pointer">A-</button>
+            <button id="btn-font-inc" type="button" aria-label="Perbesar huruf"
+              class="w-8 h-8 rounded-lg bg-cream-50/80 dark:bg-navy-light/60 border border-gold/30 text-xs font-bold text-navy dark:text-cream-100 hover:bg-cream-300/60 transition cursor-pointer">A+</button>
+            <button id="btn-dark-toggle-reader" type="button" aria-label="Toggle Mode Malam"
+              class="w-8 h-8 rounded-lg bg-cream-50/80 dark:bg-navy-light/60 border border-gold/30 text-sm text-navy dark:text-gold-light hover:bg-cream-300/60 transition flex items-center justify-center cursor-pointer">
+              <span class="dark-icon">🌙</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 md:p-8">
+        <article class="relative bg-cream-50/90 dark:bg-navy-dark/80 rounded-3xl p-5 sm:p-8 border border-gold/35 double-frame">
+          <svg class="w-24 h-8 mx-auto text-maroon/80 dark:text-gold-light/80 mb-3"><use href="#ornament-fan"/></svg>
+          <div class="text-center mb-6 pb-4 border-b border-gold/25">
+            <span id="reader-badge" class="inline-block text-[10px] font-bold tracking-[0.2em] uppercase px-2.5 py-0.5 rounded-full bg-gold/15 text-gold-dark dark:text-gold-light mb-2">
+              Bagian 1 dari 40
+            </span>
+            <h1 id="reader-title" class="font-display font-extrabold text-xl sm:text-2xl md:text-3xl text-maroon dark:text-cream-100 tracking-wide">
+              PANGUKUP
+            </h1>
+            <p id="reader-subtitle" class="hidden text-xs sm:text-sm font-medium text-navy/70 dark:text-cream-200/70 mt-1"></p>
+          </div>
+          <div id="reader-content" class="font-reading text-navy dark:text-cream-100 space-y-5 leading-relaxed whitespace-pre-line"></div>
+          <svg class="w-20 h-7 mx-auto text-gold/70 mt-8 rotate-180"><use href="#ornament-fan"/></svg>
+        </article>
+      </main>
+
+      <footer class="sticky bottom-0 z-30 bg-cream-200/95 dark:bg-navy-dark/95 backdrop-blur-md border-t border-gold/30 px-3 sm:px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+        <div class="flex items-center justify-between gap-3">
+          <button id="btn-prev" type="button"
+            class="flex-1 py-2.5 px-3 rounded-xl bg-cream-50 dark:bg-navy-light/60 hover:bg-cream-300/70 dark:hover:bg-navy-light disabled:opacity-40 disabled:cursor-not-allowed text-navy dark:text-cream-100 text-xs sm:text-sm font-semibold border border-gold/35 transition flex items-center justify-center gap-1.5 cursor-pointer">
+            <span>←</span><span class="truncate">Sebelumnya</span>
+          </button>
+          <button id="btn-next" type="button"
+            class="flex-1 py-2.5 px-3 rounded-xl bg-maroon hover:bg-maroon-light disabled:opacity-40 disabled:cursor-not-allowed text-cream-50 text-xs sm:text-sm font-semibold border border-gold/40 shadow-md shadow-maroon/20 transition flex items-center justify-center gap-1.5 cursor-pointer">
+            <span class="truncate">Berikutnya</span><span>→</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    const KIDUNG_DATA = [
+      {
+        id: "pangukup",
+        title: "PANGUKUP",
+        subtitle: "Pembukaan & Pemujaan Awal",
+        isSpecial: true,
+        text: `PURWAKANING ANGRIPTARUM, NING WANA UKIR, KAHADANG LABUH, KARTIKA PANEDENGIN SARI, ANGAYON TANGULI KETUR, ANGRINGRING, JANGGA MURE SUKANIA ARJA WINANGUN, WINARNA SARI, RUMRUMNING PUSPA, PRIYAKA NGOLING TANGI, SAMPUNING RIRIS SUMAURA, MUNGGUING, SRENGGANING REJENG,
+
+OM HYANG AYU NGIASIN GELUNG, NGRANGSUK RAJA BUSANA, GELANG KANA PINGGEL AGUNG, MASIMSIM MASEKAR TAJI, MENGAJI HYANG JENAR SARI, MAKEPET CINA RATA, KEKASANGE ALUS, SARWA MIRAH MANIK, WIDYADARINE TUMURUN, NGEGANA DIAMBARANE, ANONTON SEKARE ARUM, AMBUNE MIYIK SUMIRIT, KAWULA PADA MENANGKIL, PRASAMA MANUNAS ICA, MANGDA GELIS TURUN, RING PURA MELINGGIH.
+
+SANGHYANG SAMPAT, MARIKI TURUN MALINGSE, MALINGSE MANGDA BECIK, MANGIGEL SEREG-SEREGANG, SEREGSEG-SEREGSEG SIRA YAYI, TURUN SIRA MANELIMAT.
+
+UNYA-UNYA URUT-URUT, URUTANG AYU DEDARI, ARUM DUPDUPANG APANGE SIREP.
+DUMARAU NGEGANA DUMARAU SIDI, ANENEMBAH DIAREPE, TUMURUN BETARA INDRA, WIDYADARA-WIDYADARI ANGGON SANGHYANG. (2X)
+DUMARAU NGEGANA DUMARAU SIDI, DUPDUPANG PANGELALI, PUNIKI GANJARAN SIREP PULPULANG PANGDELDELAN, PANG ENGGAL-ENGGAL NADI, INGSUNA KATON KARMA, MENGAJAP KEBYAR-KEBYUR, GENDING GUMURUH AJARIPANG RAWUH, SAPA NUNTUN GENDING GUMURUH, MAKEN IJO MAKEN NUDUT MANAH.
+NUDUT MANAH DODOTIN MADYANE RAMPING, IKANG CONTENG YA IKANG MONING, KATUNGKUL MAJEJOGEDAN.
+KUKUS GUNUNG CENANA MANGUNTAP DEWA, MANGUDA DERENG NURUNIN, TIDONG TURUN MANYOGED, MANYOGED ELEG-ELEGIN, MANGEPIL-EPILAN ONCER, ONCER IDANE, ADUH DEWA YA SUTRA DADU, YA ONCER IDANE, YA SUTRA DADU.
+MERAK MEKINCIR KUNING, PAYAS IJO MEWANGSUL LILIT, MANGIGEL TENGAHING NATAR, IGEL DANE YA LENTA-LENTE, MATANJEK MAGELUNG WANGSUL. (3X)`
+      },
+      {
+        id: "putih",
+        title: "PUTIH",
+        subtitle: "DEDARI PUTIH",
+        text: `KUKUS ARUM SANE KATUR RING SANG ARUM, PRERAGANE LEMPUNG LEMUH, BUSANANE SUTRA PETAK, GEGELUNGE MAS MAUKIR.
+PRERAGANE ABRA MURUB, IDA WANTAH MAPUSPATA, WIDYADARI PETAK SUCI, JAGA NGAKSI KAULANE SANE SUBAKTI.
+MADAK IDA PRAMELEDANG, MAPAICA AMERTA SARI, RING PANJAKE SANE SUBAKTI, MANGDA SIDA JAGATE SAMI RAHARJA.
+
+SENDON DARI PUTIH
+SINGGIH RATU, TITIANG NUNAS, MANGDA RATU, LEDANG NONTON, DONING SAMPUN, PARA PANJAKE, NANGKIL ATYA, NUNAS ICA, MANGDA RAHAYU.
+RATU AYU, MAKEN PETAK, SUTRA ALUS, MAMPOK-AMPOK, MANGRUDA MUNGKUR, SELENDANGE, PAKE DEPDEP, ASRI PISAN, NUDUT KAYUN.
+MASEKAR JEPUN, MIWAH SANDAT, MAGELUNG AGUNG, TUR MERON-RON, MAS LINUWUNG, TUR METATAH, MASOCA MIRAH, MANGURAYAB, NGAWE ULANGUN.`
+      },
+      {
+        id: "kuning",
+        title: "KUNING",
+        subtitle: "DEDARI KUNING",
+        text: `SEKAR GADUNG YA SEKAR GADUNG, ANGGREK LAN MEDORI PUTIH, CELENG PETAK TUNJUNG BIRU, I RATU MEKARYA TIRTA.
+TIRTA ENING YA TIRTA ENING, SIBUH MAS TOYA RING SANGKU, SIRATIN RAGAN IDEWA, KETISIN JURU KIDUNGE.
+WUS MEKETIS YA WUS MAKETIS, TURUN WIDIADARI KUNING, IDA TURUN SAKING SUARGA, NYINGAKIN PANJAKE SAMI.
+MALIH BENJANG YA MALIH BENJANG, I RATU TURUN KAUNDANG, MALIH BENJANG, I DEWA TURUN KAUNDANG.
+
+SENDON DARI KUNING
+DURUS RATU, MANGKIN TEDUN, RING NATARE, MANGDA KAYUN MAILEN-ILEN, SESOLAHAN KADI KENDRAN BECIK PISAN.
+PAHIASE, PANGUS PISAN, SUTRA JENAR, MASNGURANYAB ASRI PISAN, GEGELUNGE MAS MESOCA MIRAH RATNA.
+PINGGEL EMAS, MAJEJAWAN, SASIMPINGE, MAS METATAH MANGURANYAB, SWABAWANE ABRA MURUB NGULANGUNIN.
+PASLEDETE, KADI TATIT, SEMITANE, NYURNYUR ALUS NGETUS MANAH, MADYA RENGKYANG LEMUH PISAN MAGOLERAN.`
+      },
+      {
+        id: "kembang-jenar",
+        title: "KEMBANG JENAR",
+        subtitle: "DEDARI KEMBANG JENAR",
+        text: `KEMBANG JENAR MANGUNDANG-NGUNDANG DEDARI AGUNG, SANE BECIK BECIK RATU UNDANG, HYANG SUPRABA NUNJUNG BIRU.
+TUNJUNG BIRU NGRANGSUK BUSANA MEANGGO-ANGGO, TIDONG SALUK BAJU MASE, BECAT MIBER MAGEGANA.
+MAGEGANA MANGILO-ILO NGAJA KANGINAN, KEPANGGIH TAMAN DI JERO, TAMANE BEK MISI SEKAR.
+TAMAN EMAS SANDINGIN PUDAK ANGGREK GURINGSING TIGA KANCU MANAH SOLI SEMPOL, KEDAPANE NGALELEPE.
+NGALELEPE ALAPANG PUDAK MEDORI PUTIH, EYEH EMPUL SUDA MALA, I RATU MEKARYA TIRTA.
+TIRTA ENING MAKEBYAR-KEBYUR DI TAMAN SARI, TIDONG TURUN WIDYADARI, MANURUNANG DARI KEMANG JENAR.`
+      },
+      {
+        id: "kupu-kupu",
+        title: "KUPU-KUPU",
+        subtitle: "DEDARI KUPU-KUPU",
+        text: `KUPU-KUPU METARUMAN, BALANG DAWA DI BATAN JURANG, DAUN KELENCO DANGIN KABIRBIR, KAMPID IDEWANE NGEDIR.
+DARI KUPU NGRANGSUK RAJA BUSANA, PRAYA LUNGA NGLANGLANG ULANGUN, SOLAH IDA LUWIR SESAPI MENGINDANG, MEKADI KUPU METARUM.
+METARUMAN MEKEPET DADUA, MEKADI MERAK MEKEPU, BUKA KENA PANGEGER I JARAN GUYING, PANGERGER MELAH TONG DADI BANCUT, KUDIANG JANI MANGELESANG, GUNANE KADUNG MANYUSUP.`
+      },
+      {
+        id: "capung",
+        title: "CAPUNG",
+        subtitle: "DEDARI CAPUNG",
+        text: `NYELANG GUNTING KESAREN KANGIN, CAKETE MATEBU-TEBU, PACANG NAPI MANYELANG GUNTING, PACANG ANGEN NGUNTING IKUT CAPUNG,
+CAPUNG NAPI PACANG KAGUNTING, CAPUNG EMAS PLALIANAN WIDYADARI,
+WIDYADARI TURUN NEMANGKIN, NGEBERBER MEKADI CAPUNG, NGASIRSIR MEKADI ANGIN, MAKEBYUR AMBUNE MIYIK,
+WANGINE KADI CENANA, AWOR RING SEKARE MIYIK, IDA TURUN SAKENG SUWARGA, MENGAKSI PANJAKE SAMI,
+PANJAKE SAMI PEDAMPIAK, PACANG NUNAS AMERTA SARI, SARIN TAWON SARIN PARI, GEMUH LANDUH LAN WARAS SAMI.`
+      },
+      {
+        id: "tunjung-biru",
+        title: "TUNJUNG BIRU",
+        subtitle: "DEDARI TUNJUNG BIRU",
+        text: `SEKAR JEPUN, ALAPANG MEDORI PUTIH, RATNANE PUTIH NGEREMBYOK, YA CELENG PETAK LAN TUNJUNG BIRU.
+SIBUH EMAS, MEDAGING TIRTA AMERTA, SIRATIN RAGAN IDEWA, SIRATIN JURU KIDUNGE, SIRATIN JURU GAMBELE, DURUS SIRATIN PANJEKE SAMI.
+DEDARINE TURUN KAMERCAPADA, ARSAN IDA MENGAKSI PANJAKE SAMI, SANE LARA RATU SANGHYANG MENAMBANIN, TAMBA BECIK RATU MAMICAYANG,
+KASIRATIN MEWASTU SEGER WALUYA, WARAS SAMI SIDA MENGATURANG AYAH, NGAYAH SAMI DEHA TERUNA PEPATEHAN, SAMI SIAGA PADA MENGATURANG SEMBAH,
+SEMBAH BAKTI MANGDA SIDA KERAHAYON, DEDARINE TURUN NGALAP SEKAR, SEKAR GADUNG MELILIT DI AMPEL GADING, YE NGENEM BULAN RATU SANGHYANG NGELELAYAK.
+
+TAMPALAN-TAMPALAN BADUNG, JURU RANGDA YA SAMPUN TEDUN, MALINGGIH DI TUMPANG SOLAS, IGELNYANE MERATANGILO, PEMARGINE NGALANG BULAN.
+RATU RADEN PANDUNG (MENGIJIK RATU MASOLAH (2x)) MASOLAH MANGUSUD GELUNG,
+GELUNG AGUNG (BABINTANGAN MAPIRADA (2x)) SINANGGIH PUSUHAN JEPUN.
+RATU RADEN PANDUNG (IRATU NGRAWOSANG PANDUNG (2x)) MEMANDUNG RANGDANE SAKTI,
+RANGDA SAKTI (PANIKANE GRAGAH GRUGUH (2x)) NGANIKAIN JURU PANDUNG.
+
+SENDON DARI TUNJUNG BIRU
+TITIANG NUNAS, MANGDA LEDANG, NGAMPURAYANG, PARA PANJAKE, SINAMIAN, APAN WIMUDA, TAMBET PISAN.
+DURUS PICAYANG, PEMARGINE NEUTAMA, MANGDA TITIANG, NGEMANGGUHANG, KERAHAYUAN, SINAMIAN.
+MADAK SUECA, NGALUGRAHANG, PANGLEBURAN, DASA MALA, WASTU TITIANG, SINAMIAN, SUCI NIRMALA.
+PARA PANJAKE, MANGDANE SAMI WARAS SINAMIAN, MANGDA SIDA MENGATURANG AYAH RING BETARA.`
+      },
+      {
+        id: "memendet",
+        title: "MEMENDET",
+        text: `MEMENDET DEWA MEMENDET, PENDETAN WANCINE CENIK, WANCI CENIK UKIR-UKIRAN, UKIRAN GEDONG MELATI.`
+      },
+      {
+        id: "suci",
+        title: "SUCI",
+        text: `DARI SUCI, LALI-LALI, KE BENCINGAH, SELUKIN, AYAME, SANGKUR, MABONGBONG, SELAT KALANGAN, METOH SATAK, YA MENANG SIYU, YA METOH SATAK, YA MENANG SIYU, TAJEN RAME, DEDARI, MEDAGANG GANTAL, GANTALE, METALI BUNGKUNG, PAREKAN KAYUN MENUMBAS, DADUA KETENG, TETELU NYARUK, YA DADUA KETENG, MEIMBUH ROKO.`
+      },
+      {
+        id: "betara-sri",
+        title: "BETARA SRI",
+        text: `KADI PUNYAN NAGASARI, TUMBUHE DI TAMANSARI, MEANCAK SAJI, MASERUNG MABLUMBANG, MASUNGGA PULING, SINAH TAN SIDA NGARAS PIPI, I AYU MUNGGUH RING TENGAH.`
+      },
+      {
+        id: "betara-gana",
+        title: "BETARA GANA",
+        text: `BETARA GANA MEDAL IDA KE MERCAPADA, KAYUN IDA PACANG LUNGA MAILEN-ILEN, SLASAH-SLISIH KADI TUPENG WAWU MEDAL, KEDAP-KEDEP MANYINGAK PANJAKE SAMI, PANJAKE SAMI MEJAJAR, MEJAJAR DI NATAR PURA, PURA ALIT PENYUNGSUNGAN, PENYUNGSUNGAN SARENG SAMI.`
+      },
+      {
+        id: "mancawarna",
+        title: "MANCAWARNA",
+        text: `SANGHYANG SIWA, PREBAWANE, MANCAWARNA, UNGGUAN IDA, MARING MADYA, ASTRAN IDA, PADMA NGALAYANG, KADI SURYA, PINGIT PISAN YUKTI TEKA.
+YUKTI ARANG, WONG WERUHA, RING PUNIKA, APANG SINGID, REH UTAMA, LARAPANE, MANGULATI, YOGA SEMADI, NE PATUT TINCAPANG MALIH.
+NGRANA SIKA, MEKEK BAYU, MANUNGGALAN, ONGKARANE, ANE NGADEG, LAWAN NYUNGSANG, KADI NGADU, TUNGTUNGIN RWI, NELINTANG BET RIMBIT PISAN.`
+      },
+      {
+        id: "angon",
+        title: "ANGON",
+        text: `DEWA NGANGON DI TEGAL LINGGAH, KALIMOTO KALIJUNGUL
+DON CEMARA DON SEMBUNGE, SEMBUNGE PUNGGULANG ANGIN.
+DEWA NGANGON MANEGULANG BANTENG, BANTENGE SEDEK MAKEPU,
+I RATU MEPICA TEDAN BANTENG, BANTENGE SEDEK NGELUNGSUR.`
+      },
+      {
+        id: "botoh",
+        title: "BOTOH",
+        subtitle: "DEDARI BOTOH",
+        text: `SUSU RUPIT, SALIT, BUIN, NGALANGIT, SULEMBING, RAPIH, KECAS-KECOS, MANYEPROS, LUWIR, KALIAN, GAWING, GANGGANG, SALET, TUMPIT, MANGIKIS, MANGENYOR, NGIKIG, MARAN, GANTENG, MANGALUB, KAKALUT, RIRIT, MASEKAP, ALUS, NYARING.
+
+KRENYANG-KRENYING, SINTING, MAS, SALAKA, LENING, RARI, NGELUYUD, MEKEMBAR, ALUS, LINGGIH, MATANGKIS, NGAYU-NGAYU, PANGKAH, MANUJUL, PANGASUN, RARA, NGASAB, TANING, MATANGKIS, KEMBANG, ALANG.
+
+KRIJIP-KRIJIP, PANYINGAKAN, DANE, GALAK, NGALANGIT, NUDUT, MANAH, NGANTOS, NGUSAP, SAKA, DAUH, NANGKIL, RARIS, NYALUK, PANON, BONGKOT, KACING, RANGKAD, TANING, PANGAWIN, MANGASAB, JEP, SALAT, PANGASUN, RIRI, KEMBANG.
+
+CAI KETUT MATETAJEN KANGIN, MELALI-LALI, DITU, NGABA, SIAP, BIYING, ALAS, KECUBUNG, PUTIH, NANGAR, LAUT, MANGANTOS, LAWAN, DI, JABA, PURI, DITU, RAME, PISAN, WONG, NANGKIL, PANGAWIN.
+
+RARIS NGOJOG YA IDAGANG NASI, MEDAGANG, SANGAT, RAMENYA, LUD, AYU, NGULANGUN, BUKA, DEDARI, TURUN, SAKING, SUARGA, SULEM, NGELAYAK, SARI, MENYINGAKIN, PAREKANE, PADA, SUBAKTI, NUNAS, ICA.
+
+LAUT DITU, MANGANGGEN, BUSANA, SARI, KEMBANG, WARNA, MANCAB, KADI, SURYA, ABRA, MURUB, NYUNARIN, JAGAT, SAMI, NGALANGIT, NUDUT, KAYUN, PARA, JANA, SINAMIAN.
+
+SAMPUN TETEP, MATETAJEN, RAME, PISAN, BANTEN, SIAP, MANGALAHANG, LAWAN, SANE, SAMPUN, TEDUN, MENANG, SIYU, PAREKANE, PADA, SUKA, CITA, MANUNAS, AMERTA, SARI.
+
+KACERITA YA MEKIRE MULIH, SAMPUN, SORE, RARIS, NYALUK, BUSANA, NANGAR, LAUT, MANINGGAL, KALANGAN, PAREKANE, PADA, NGIRING, RARIS, BUDAL, KE, JERO, PURI, SUKERTA, RAHAYU.`
+      },
+      {
+        id: "balang-minyak",
+        title: "BALANG MINYAK",
+        text: `SINGGIH RATU SANGHYANG WIDI, TITIANG NUNAS SANE MANGKIN, SWECA RATU MENAWENGIN, MERANANE PUNIKI SAMI. DAMUH MINYAK WALANG SANGIT, MIWAH WERENG MAKA SAMI, BALANG MINYAK BALANG SOMI, BALANG KAJOH TAN NGADUK SAMI.`
+      },
+      {
+        id: "krenyet",
+        title: "KRENYET",
+        text: `CUNGE-CUNGE PINGGA-PINGGA, NGAMBIL UGA DI KELIKI, DEWA KRENYET MEKEJANG AMBILA, BAKTAN IDA RAWUH DERIKI.`
+      },
+      {
+        id: "wot",
+        title: "WOT",
+        text: `KEMBANG PEPE YA KEMBANG PEPE, JEPITE GANTUNG DON PASPASE, BUKA KENGKEN MANTUN-MANTUN MEGASGASAN. MEMENE, BUKA LUTUNG
+
+GENDING WIDYADARI WOT
+PARA WIDYADARINE, IDA PACANG MAPAICA MAHA MERTA. AMERTA SANE KAPICA, RING PANTUNE WANTAH YUKTI KEGENAHANG. AMERTA WANTAH UTAMA, MAKA PENGANTUNGAN URIPING MANUSA. SAMPUNANG MANGKIN LEMPAS, ASTATINE MARING IDA SANGHYANG WIDI. ANE ANGGON SARANE, NUNAS ICA MARING IDA SANGHYANG WIDI. DAUN KELAWAN SEKAR, WOH-WOHAN KELAWAN TOYA JANGKEP SAMI. SEJABANING PUNIKA, KAYUN SUCI MALILANG GALANG APADANG.`
+      },
+      {
+        id: "kakul",
+        title: "KAKUL",
+        text: `DARI KAKUL, MENGIGEL NYIRIG PUNDUKAN, TALUHE, JOMPROT-JOMPROTAN, KADENANG, JAJA BEGINA, KALUD RENYAH YA BUIN NYANGLUH, YA KALUD RENYAH, YA BUIN NYANGLUH.`
+      },
+      {
+        id: "lung-lungan-lampit",
+        title: "LUNG-LUNGAN LAMPIT",
+        text: `LUNG-LUNGAN LAMPIT, LUNG-LUNGAN UGA, PLAIBANG SAMPINE ANE BERAG TUGRENG (3x)`
+      },
+      {
+        id: "dewi",
+        title: "DEWI",
+        text: `DEWI AYU METANGI MEILEN-ILEN (2X)
+DONG PIRENGAN MUNYIN SOLINGE DIJABA YA YA, DONG PIRENGAN MUNYIN SOLINGE DIJABA
+ENYEN ENTO MANYULING DIJABA TENGAH (2X)
+GUSTI NGURAH ALIT JAMBE PAMECUTAN YA YA, GUSTI NGURAH ALIT JAMBE PAMECUTAN
+BUKA KENGKEN MUNYIN SOLINGE DI JABA (2x)
+SRUWANG-SRUWING GAGUPEKAN MECADANG KEMPUR YA YA, SRUWANG-SRUWING GAGUPEKAN MECADANG KEMPUR.`
+      },
+      {
+        id: "pangseg",
+        title: "PANGSEG",
+        text: `KAKI TANTUNG, NAPI ABYANE KAL UDUD, APA ABYAN KAKINE, TUUNG KOKAK TABYA RANTI, TEBU RATU, DI SISINE RATNA MENGAMBYAR.
+PUTRI AYU, MESINGAL SAMBIL MEJUJUK, RAMBUTNYANE PANJANG, MEWASTRA TEBEL MEPILPIL, YAN MELALUNG PUTRI AYU COTOT SIAP.`
+      },
+      {
+        id: "anteng",
+        title: "ANTENG",
+        text: `NYAMPAT MACUNIGA, MEBANTEN SUMPING KELADI, ANE NYAMPAT DADI DEWA, NE MEBANTEN DADI GUSTI, PARA DEWA TURUN MAMUJA, PARA GUSTI TURUN MEBARIS, ENYEN TEKE ULI KAJA, MACENGKEG PUCUK AKATIH, APAKE RUNTUTNYA, JEBUG GENGGONG NAGASARI.`
+      },
+      {
+        id: "ngelampit",
+        title: "NGELAMPIT",
+        text: `KERAT-KERUT, BINTANG ULUNG MANELEBUH, BABEROKAN DADUA, UMBUL-UMBULE AKATIH, ULU TELU, SESUKUNE DADI ADASA.
+CAPLUK-CAPLUK, RANGDANE YA SAMPUN TEDUN, NAGA BANDA MAKEMBARAN, NE NUTUTIN MACEMETI, SRAYANG-SRUYUNG, KIWA TENGEN YA MANINJAK.`
+      },
+      {
+        id: "mas-mekepur",
+        title: "MAS MEKEPUR",
+        text: `DEDARI TURUN KA MERCAPADA, ARSAN IDA MEKADI EMAS MEKEPUR, KAYUN IDA PACANG LUNGA MELEGONG-LEGONGAN MARING NATAR PURA, PURA ALIT PENYUNGSUNGAN SARENG SAMI.
+
+SENDON DARI MAS MEKEPUR
+LEDANG RATU MANGKIN TEDUN, MAPAICA MAS MEKEPUR, RING PANJAKE MAKA SAMI, MANGDA SIDA GEMUH LANDUH, TAN KIRANGAN PANGAN KINUM, SEGER OGER LUNAS-LANUS, TRI BOGANE MABUAT, MANGDA LEDANG KAPICAYANG, REH PUNIKA LARAPANE, PACANG MANGGUH NEGARANE, PACANG KERTA NEKEBUATANG, OLIH PARA JANA SAMI.`
+      },
+      {
+        id: "mas-melilit",
+        title: "MAS MELILIT",
+        text: `KAYU EMAS RATNA DI TAMAN SARI, DONG MEWASTRA SUTRA JINGGA MAPURADA, BUKA EMAS SAMI DI TAMAN SARI, PENEPEKE SUTRA KANTA MEKEMBARAN, MELAH SAJA PENGINTEN SANGHYANG, BAJU BATIK BABINTANGAN SARIKONTA.
+
+GENDING WIDYADARI MAS MELILIT
+MANGKIN TEDUN, SANG RUMAGA HYANG SINUHUN, ABRA PISAN, WANTAH ANUT BUSANANE, MAS MELILIT, MASESOCAN MANGENDIH MURUB. DURUS RATU, NGELANTURANG PICAN IRATU, ARTA BRANA, RING PANJAK IRATU, SINAMIAN, MANGDA SIDA, MEMANGGUHANG, GEMUH LANDUH. SWECA RATU, NGALUGRAHANG, SANE RAHAYU, MAKA MON MON, PANJAK IRATU, MANGDA SIDA, NGATURANG AYAH, MARING IDA HYANG SINUHUN.`
+      },
+      {
+        id: "mas-meketel",
+        title: "MAS MEKETEL",
+        text: `SEKAR DI SEKAR EMAS NGARERONCE, SEKAR GADUNG DI SANGGAR LANGIT, SOYOR KANGIN SOYOR KAUH LAYAK-LAYAK, LAMUN DILAMUN ONENG GALAP SEKAR, SEKAR EMAS DI PUCUK KUNING, NAGASARI SEKARANG RATU MESOLAH, IGEL YA IGEL IDA NOLIH-NOLIH, MANOLIH I JURU KIDUNG, JURU KIDUNG PENGAROGE SAMPUN NGAMBYAR.
+
+GENDING WIDYADARI MAS MEKETEL
+OM AWIGNAM ASTU, MOGA MAMI, NATAN KENENG TULAH CARIK, APAN MAMI TUHU MUDA, NATAN WERUH RING SUSILA, TITIANG JUGUL, NUNTUN RATU MAS MEKETEL. YAN IWANG ANTUK TITIANG, MELAKSANA, TWI MEPAJAR, LAN MEMANAH, SWECA RATU NGAMPURAYANG, DONING TAMBET TITIANG LINTANG, NENTEN PISAN UNING MARING IWANG PATUT. DIYASTU TITIANG TAMBET, TALER TITIANG, MAPINUNAS MANGDA RATU, LEDANG NGANGGE TITIANG PANJAK, MANGDA TITIANG POLIH PISAN, NGANAMPEKIN PALINGGIH I RATU SANGHYANG.`
+      },
+      {
+        id: "putus",
+        title: "PUTUS",
+        text: `DEWA PUTUS KAUTUS SAKING SUWARGA, KAYUN IDA PACANG LUNGA MAILEN-ILEN, SOLAH IDA KADI LEGONG WAWU MEDAL, SLEDAT-SLEDET MENYINGAK PANJAKE SAMI, PANJAKE SAMI MEJAJAR, MEJAJAR DI NATAR PURA, PURA ALIT PENYUNGSUNGAN, PENYUNGSUNGAN SARENG SAMI.`
+      },
+      {
+        id: "supraba",
+        title: "SUPRABA",
+        text: `SEKAR SANDAT MENUH GAMBIR, PUCUK MENYAN MEDORI PUTIH, MANAH SOLI SEMPOL, KEMBANG CINA RATNA PETAK PANCER GALUH, DEDARI SUPRABA RARIS IDA MEMARGI, MANGULATI SEKARE BECIK, ARSAN IDA NGALAP PUDAK, MANGULATI PACANG NGEMBAN PANGE AYU.
+UKIR KAWI UKIR KAWI, UNAGI SAKENG GEGELANG, DRUWEN IDA BETHARA BAGUS MADE, IDA ARSA NYENENG SEKAR, SEKAR SANDAT PUCUK KUNING.
+SEKARANG DEWA MESOLAH, BARIS KEPET MEKEMBARAN, MENYABIT ONCER-ONCER MEWARNA, MENGUMBANG CARA PERESI, MENOLIH NGENJEKIN KEMPUR.
+KEMPUR EMAS DRUWEN DARI SUPRABA, MATEROMPONG GENDER CALUNG, GAGUPEKAN KENDRAN, GADUNG-GADUNG MELATI, SESULINGAN CARA URUK-URUKAN WONG INGGRIS.
+PRAGINA BAJANG BAGUS ANOM, MAUDENG BATIK BANG KUNING, MAONGGAR-ONGGAR CEMPAKA PETAK, NYUNGKLIT KERIS NYEMIRIN DANTA, MEDANGANAN MAS MEUKIR.
+MINGGIR-MINGGIR, REBAB DADUA, SULING PATPAT, TETABUHAN, CELEMPUNG GADING, CEMARANE SRIAT-SRIUT.`
+      },
+      {
+        id: "manik-toya",
+        title: "MANIK TOYA",
+        text: `KETUT TIDONG BANGUN, SUBA LEMAH, DONG MERIKI, I KETUT NANDANG PAYAS, DONG MEWASTRA, DI KEMBANG BUKIT, MASINJANG, PITULA SUTRA, PEPETETE SUTRA JENAR, ONCER DANE SUTRA DADU, ANTENG DANE GURINGSING WAYANG, SESOCANE MIRAH DELIMA, SESENGKANGE MAS METRAWANG, MASESOCAN MIRAH RATNA, DRUWEN RATU MANIK TOYA.`
+      },
+      {
+        id: "luh-tama-nilotama",
+        title: "LUH TAMA/NILOTAMA",
+        text: `PUTRI YA ALIT AYU, MAKULAMBI YA LUNGSIR KUNING, DASARNYA YA SUTRA DADU, MASESELET KERIS NGELELO, KEKANDELE SILIH ASIH.`
+      },
+      {
+        id: "jubel",
+        title: "JUBEL",
+        text: `KLIJAT-KLIJUT METAPA RING GUA, MESALIN RUPA DARMAWANGSA, KECUCUTAN KELIPESE LUNGSIR KUNING, NGUNDUS KERIS.`
+      },
+      {
+        id: "gelung-agung",
+        title: "GELUNG AGUNG",
+        text: `GELUNG YA GELUNG AGUNG, MABULENGKER YA SEKAR GADUNG, MATIBTIB GARUDA MUNGKUR, MESELENDANG DANE GURINGSING, ANTENG TANGI MEBAJU EMAS.`
+      },
+      {
+        id: "rejang-kendran",
+        title: "REJANG KENDRAN",
+        text: `REJANG KENDRAN, WIDYADARI TURUN MEPAYAS, SEMPOL SEKAR MENUH, MEWADAH WANCI MEPRADA. WARNA LUWUNG, KADI BULANE NADARIN, TANDANG KADI SUTETSU, MABULENGKER MASEKAR TUNJUNG. KETES MAEMBAH, TAYUNGANE NGANTU-ANTU, TANDANG KADEWATAN, MAKETES MABUNGKUNG EMAS. SOCA MIRAH, MANGURANYAB MANGEDANIN, SANDINGIN BINTANG KARTIKA, LIAR-LIER MALOKANGE LUMLUM. MELOK-MELOK, LANGSING LANJAR MAGOLERAN, CARMANE PUTIH ALUS, KADI SALAK KELUMADIN.
+RATU-RATU AGUNG ARAS KUDA TITIANG (2X), TITIANG AMAMUAT (2X), PABUATE SEMARANDANA MIIK SUMIRIT. (2X)`
+      },
+      {
+        id: "betara-wisnu",
+        title: "BETARA WISNU",
+        text: `BETARA WISNU TURUN IDA RING MERCAPADA, BUSANANE SARWA IRENG MANGURANYAB, GELUNG AGUNG CECANDIAN MAS METATAH, MASESOCAN MIRAH RATNA MUTIARA. PRADNYAN WIRA NGAGEM CAKRA LINTANG LUWIH, IDA TURUN MIARA JAGATE SAMIAN, WASTU SIDA GEMUH LANDUH LAN SUKERTA, PAN WIHIKANG RING JAGATE NYAKRA WERTI.`
+      },
+      {
+        id: "ida-gede",
+        title: "IDA GEDE",
+        text: `RATU IDA GEDE MEDAL IDA RING PURIAN, KAYUN IDA MASOLAH DI NATAR PURA, SOLAH IDA LUWIR BARONGE GABORAN, MASUMPANG PUCUK AKATIH, LUWIR KAMPUH IDA SUTRA POLENG MANGURANYAB, WASTRAN IDA SUTRA PETAK GEGAMPELAN, SEKAR IDA LUWIR DI TERANGE MEONCEDAN, PEPETETE SUTRA JINGGA MAPURADA, LUWIR KAYUN IDA PACANG LUNGA MAILEN-ILEN, KAYUN IDA MANYINGAK PANJAKE SAMI.
+JERO WAYAN TEDUN MERIKI MANGKIN, SINJANGE NGEROMPYONG, RAGAN DANE, NYALANG DINYANDAT GADING, BETENE GADANG, DI DUURNE PUTIH, UNTU DINYALANG GADING, WAWU KEPIRENGAN BARU.
+ODAK RAGA, ODAK DI COKOR ULIT, CERAKENE WENTEN, RERACIKAN SAMPUN PADA MEDAGING, JEBUG GARUM, SINTOK MASUINE, JLEWE DI PULA SARI, CEKUH LANANG SAMPUN DITU.
+ODAK RAGA, ODAK DI COKOR ULIT, CERAKENE WENTEN, RERACIKAN SAMPUN MEDAGING TOYA, PASAURE ILUH DI KUNANG SASIH, DONG URUTIN NIRA, NIRA POYOK SAI MANDUS.`
+      },
+      {
+        id: "gegar-petak",
+        title: "GEGAR PETAK",
+        text: `GEGAR PETAK KAUTUS NYUNARIN JAGAT, MAKEBER DI PURA AGUNG, ARSAN IDA MANGILEHIN JAGAT, NYEREGSEG MAGULU WANGSUL, KAMPID SUTRA MENGURANYAB, MATINGGAH DI PURA AGUNG, CUCUK EMAS MASOCA MIRAH MANGURANYAB MANGEDANIN.`
+      },
+      {
+        id: "belecing",
+        title: "BELECING",
+        text: `RATU DURUS MEDAL MENGAKSI SARWA PRANI, (2X) PUNIKA WANTAH AMON-MON TEDUNE MEKADI MANGKIN, NIKA MAKA SAMI SEHANANING NE METUWUH, (2X) RATU WANTAH NARUWENANG PATUT POLAH-PALIH GALAH URIP.
+
+KIDUNG DARI BELECING
+BIKUL NGALIH TULANG ENGGAK ENGGOK NGALIH BLECING, IKATAK JURU JONGKOK, I CUNGA CURU NABING.`
+      },
+      {
+        id: "mancagina",
+        title: "MANCAGINA",
+        text: `DAMPAR EMAS, DEDARINE, TURUN MEMACA, NEKAPACA, RONTAL WIWAHA, SWARANING, KI JURU PACA, LWIRING, SUNARI ANGINAN, WIRAMA MERDUKOMALA, TURING MAGURU LAGU.
+SANG MEMACA, MURWA KANTI, DAHATING SIKSA, ENJEKAN BASA, TAN TIMPANG, JURU BASA, MELINGGIH METANGANAN, NYEMPEL, TUDANG-TUDING, PENGUCAPE MANIS, BANBAN SWARANE MERDU REMPUH.`
+      },
+      {
+        id: "begal",
+        title: "BEGAL",
+        text: `SASI WIMBA HANENG GATA MESI BANYU, NDAN ASING SUCI NIRMALA MESI WULAN, IWA MANGKANA RAKWA KITENG KADADIN, RING AMBEK YOGA KITENG SEKALA.
+PRIHAN TEMEN DARMA DUMARANANG SARAT, SARAGA SANG SADU SIREKA TUTANA, TAN ARTA TAN KAMA PIDONIA TAN YASA, YA SAKTI SANG SADNYANA DARMA RAKSATA.`
+      },
+      {
+        id: "munggah",
+        title: "MUNGGAH",
+        text: `SUBA EMAR YA SUBA TUYUH, SUMBUNE MEPRAPIT EMAS, NGAJA KANGINAN DEWA NGAJA KANGINAN MANGOJOG KORI AGUNG, KORI AGUNG UKIR-UKIRAN, UKIRAN GEDONG MELATI.
+MENEK-MENEK REKE SANGHYANG KEJEMPAKA, TUWUN-TUWUN REKE SANGHYANG KE BEINGIN, NIRA KEME REKE SANGHYANG NORA KESAPA, TITIANG MULIH REKE SANGHYANG PENGELINGIN.
+ATEP PUPUT, ATEP PUPUT, ATEPIN AYU DEDARI, RATU MANTUK KE SUWARGA, TITIAN BUDAL KE PETURON.
+MAKREG LANGSE, LANGSENE ANYAR, MAPINDAAN NIWANG SENGSARI, ARUH MAPINDAAN NIWANG SENGSARI.
+ITEM-ITEM TAPUK MANGIS, TEMUNE BUBUR BUNGANE, SELEM SEDEK KENYUNG MANIS, PUTIH GADING TARA GUNANA, ARUH PUTIH GADING TARA GUNANA.
+BINTANG SIANG REKE SANGHYANG TUMBUH KANGIN, KASUNANE REKE SANGHYANG TARIK MEBUNGA.
+APANG TANGAR NYAI DEHA KAYEH KANGIN, TARUNANE REKE SANGHYANG MESAWANG GUNA.
+GUNA APE REKE SANGHYANG KEPASANGIN, GUNA PULES REKE SANGHYANG PANG KELILIT.
+MULIH INSUN MULIH, MAPA INSUN DISUARGA, APA RARAPAN INSUN MULIH, BANTAL TEBU MAPAHIAS.
+MULIH INSUN MULIH, MAPA INSUN DISUWARGA, APA RARAPAN INSUN MULIH, WASTRA ALUS SELENDANG PETAK.
+MULIH INSUN MULIH, MAPA INSUN DISUWARGA, APA RARAPAN INSUN MULIH, SIMSIM SENGKANG PINGGEL EMAS.`
+      }
+    ];
+
+    const STORAGE_KEY = "kidung_talepud_state_v1";
+    const FONT_SIZES = [14, 16, 18, 20, 22, 24, 26];
+
+    let state = {
+      currentIndex: 0,
+      fontSizeIndex: 2,
+      darkMode: false,
+      lastReadIndex: null,
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state = { ...state, ...JSON.parse(saved) };
+      } catch (e) {
+        console.warn("Gagal memuat preferensi:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Gagal menyimpan preferensi:", e);
+      }
+    }
+
+    const viewCover = document.getElementById("view-cover");
+    const viewToc = document.getElementById("view-toc");
+    const viewReader = document.getElementById("view-reader");
+    const btnOpenToc = document.getElementById("btn-open-toc");
+    const btnContinueReading = document.getElementById("btn-continue-reading");
+    const continueTitle = document.getElementById("continue-title");
+    const btnBackCover = document.getElementById("btn-back-cover");
+    const searchInput = document.getElementById("search-input");
+    const pangukupWrapper = document.getElementById("pangukup-card-wrapper");
+    const tocGrid = document.getElementById("toc-grid");
+    const tocEmpty = document.getElementById("toc-empty");
+    const btnClearSearch = document.getElementById("btn-clear-search");
+    const btnBackToc = document.getElementById("btn-back-toc");
+    const readerHeaderTitle = document.getElementById("reader-header-title");
+    const readerBadge = document.getElementById("reader-badge");
+    const readerTitle = document.getElementById("reader-title");
+    const readerSubtitle = document.getElementById("reader-subtitle");
+    const readerContent = document.getElementById("reader-content");
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnFontDec = document.getElementById("btn-font-dec");
+    const btnFontInc = document.getElementById("btn-font-inc");
+    const darkToggles = [
+      document.getElementById("btn-dark-toggle-toc"),
+      document.getElementById("btn-dark-toggle-reader")
+    ];
+
+    function showView(viewName) {
+      [viewCover, viewToc, viewReader].forEach((el) => {
+        el.classList.add("hidden");
+        el.classList.remove("flex");
+      });
+
+      if (viewName === "cover") {
+        viewCover.classList.remove("hidden");
+        viewCover.classList.add("flex");
+        updateContinueButton();
+      } else if (viewName === "toc") {
+        viewToc.classList.remove("hidden");
+        viewToc.classList.add("flex");
+        renderTOC(searchInput.value);
+      } else if (viewName === "reader") {
+        viewReader.classList.remove("hidden");
+        viewReader.classList.add("flex");
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function updateContinueButton() {
+      if (state.lastReadIndex !== null && KIDUNG_DATA[state.lastReadIndex]) {
+        continueTitle.textContent = KIDUNG_DATA[state.lastReadIndex].title;
+        btnContinueReading.classList.remove("hidden");
+      } else {
+        btnContinueReading.classList.add("hidden");
+      }
+    }
+
+    function applyDarkMode() {
+      document.documentElement.classList.toggle("dark", state.darkMode);
+      document.querySelectorAll(".dark-icon").forEach((el) => {
+        el.textContent = state.darkMode ? "☀️" : "🌙";
+      });
+    }
+
+    function toggleDarkMode() {
+      state.darkMode = !state.darkMode;
+      applyDarkMode();
+      saveState();
+    }
+
+    function applyFontSize() {
+      const size = FONT_SIZES[state.fontSizeIndex] || 18;
+      readerContent.style.fontSize = `${size}px`;
+      btnFontDec.disabled = state.fontSizeIndex <= 0;
+      btnFontInc.disabled = state.fontSizeIndex >= FONT_SIZES.length - 1;
+    }
+
+    function renderTOC(filterQuery = "") {
+      const q = filterQuery.trim().toLowerCase();
+      pangukupWrapper.innerHTML = "";
+      tocGrid.innerHTML = "";
+      let visibleCount = 0;
+
+      KIDUNG_DATA.forEach((item, index) => {
+        const match =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          (item.subtitle && item.subtitle.toLowerCase().includes(q));
+        if (!match) return;
+        visibleCount++;
+
+        const isLastRead = state.lastReadIndex === index;
+
+        if (item.isSpecial) {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = `w-full py-3.5 px-5 rounded-2xl border-2 text-center transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 ${
+            isLastRead
+              ? "bg-maroon text-cream-50 border-gold shadow-lg shadow-maroon/25"
+              : "bg-cream-50 dark:bg-navy-dark hover:bg-cream-200/80 dark:hover:bg-navy-light/50 text-maroon dark:text-gold-light border-gold/55 shadow-sm"
+          }`;
+          card.innerHTML = `
+            <svg class="w-6 h-6 shrink-0 opacity-75"><use href="#ornament-fan"/></svg>
+            <div class="text-center">
+              <div class="font-display font-extrabold text-base sm:text-lg tracking-wider">${item.title}</div>
+              <div class="text-[11px] font-medium ${isLastRead ? "text-cream-200" : "text-navy/65 dark:text-cream-200/65"}">
+                ${item.subtitle || "Bagian Pembuka"}${isLastRead ? " • Terakhir dibaca" : ""}
+              </div>
+            </div>
+            <svg class="w-6 h-6 shrink-0 opacity-75"><use href="#ornament-fan"/></svg>
+          `;
+          card.addEventListener("click", () => openKidung(index));
+          pangukupWrapper.appendChild(card);
+        } else {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `min-h-[68px] sm:min-h-[76px] p-2 sm:p-3 rounded-xl border text-center transition-all duration-150 active:scale-95 cursor-pointer flex flex-col items-center justify-center ${
+            isLastRead
+              ? "bg-maroon text-cream-50 border-gold shadow-md shadow-maroon/20"
+              : "bg-cream-50/90 dark:bg-navy-dark/85 hover:bg-cream-200/90 dark:hover:bg-navy-light/60 text-navy dark:text-cream-100 border-gold/35 shadow-sm"
+          }`;
+          btn.innerHTML = `<span class="font-display font-bold text-[10px] sm:text-xs leading-snug tracking-wide break-words">${item.title}</span>`;
+          btn.addEventListener("click", () => openKidung(index));
+          tocGrid.appendChild(btn);
+        }
+      });
+
+      tocEmpty.classList.toggle("hidden", visibleCount > 0);
+    }
+
+    function formatKidungHTML(rawText) {
+      const subHeadingRegex = /^(SENDON DARI .*|GENDING WIDYADARI .*|KIDUNG DARI .*)$/;
+      return rawText
+        .split(/\n\s*\n/)
+        .map((block) => {
+          const renderedLines = block
+            .trim()
+            .split("\n")
+            .map((line) => {
+              const trimmed = line.trim();
+              if (subHeadingRegex.test(trimmed)) {
+                return `<h3 class="font-display font-bold text-center text-maroon dark:text-gold-light tracking-wider pt-3 pb-1 border-t border-gold/25 mt-2 text-[0.95em]">${trimmed}</h3>`;
+              }
+              return `<p class="mb-1.5">${trimmed}</p>`;
+            })
+            .join("");
+          return `<div class="space-y-1">${renderedLines}</div>`;
+        })
+        .join("");
+    }
+
+    function openKidung(index) {
+      if (index < 0 || index >= KIDUNG_DATA.length) return;
+      state.currentIndex = index;
+      state.lastReadIndex = index;
+      saveState();
+
+      const item = KIDUNG_DATA[index];
+      readerHeaderTitle.textContent = item.title;
+      readerBadge.textContent = item.isSpecial
+        ? "Pembukaan • Pangukup"
+        : `Kidung ${index} dari ${KIDUNG_DATA.length - 1}`;
+      readerTitle.textContent = item.title;
+
+      if (item.subtitle) {
+        readerSubtitle.textContent = item.subtitle;
+        readerSubtitle.classList.remove("hidden");
+      } else {
+        readerSubtitle.classList.add("hidden");
+      }
+
+      readerContent.innerHTML = formatKidungHTML(item.text);
+      applyFontSize();
+
+      btnPrev.disabled = index <= 0;
+      btnNext.disabled = index >= KIDUNG_DATA.length - 1;
+      showView("reader");
+    }
+
+    btnOpenToc.addEventListener("click", () => showView("toc"));
+    btnContinueReading.addEventListener("click", () => {
+      if (state.lastReadIndex !== null) openKidung(state.lastReadIndex);
+      else showView("toc");
+    });
+    btnBackCover.addEventListener("click", () => showView("cover"));
+    btnBackToc.addEventListener("click", () => showView("toc"));
+    searchInput.addEventListener("input", (e) => renderTOC(e.target.value));
+    btnClearSearch.addEventListener("click", () => {
+      searchInput.value = "";
+      renderTOC("");
+      searchInput.focus();
+    });
+    btnPrev.addEventListener("click", () => {
+      if (state.currentIndex > 0) openKidung(state.currentIndex - 1);
+    });
+    btnNext.addEventListener("click", () => {
+      if (state.currentIndex < KIDUNG_DATA.length - 1) openKidung(state.currentIndex + 1);
+    });
+    btnFontDec.addEventListener("click", () => {
+      if (state.fontSizeIndex > 0) {
+        state.fontSizeIndex--;
+        applyFontSize();
+        saveState();
+      }
+    });
+    btnFontInc.addEventListener("click", () => {
+      if (state.fontSizeIndex < FONT_SIZES.length - 1) {
+        state.fontSizeIndex++;
+        applyFontSize();
+        saveState();
+      }
+    });
+    darkToggles.forEach((btn) => btn.addEventListener("click", toggleDarkMode));
+
+    document.addEventListener("keydown", (e) => {
+      if (!viewReader.classList.contains("hidden")) {
+        if (e.key === "ArrowLeft" && state.currentIndex > 0) openKidung(state.currentIndex - 1);
+        else if (e.key === "ArrowRight" && state.currentIndex < KIDUNG_DATA.length - 1) openKidung(state.currentIndex + 1);
+      }
+    });
+
+    loadState();
+    applyDarkMode();
+    applyFontSize();
+    updateContinueButton();
+  </script>
+</body>
+</html>
